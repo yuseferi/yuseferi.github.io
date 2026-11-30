@@ -1,1 +1,138 @@
-Test
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yusef Mohamadi is a software engineer building open-source tools. Explore projects including drawvault and TokenDefrag.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yusef Mohamadi — Software engineer">
+  <meta property="og:description" content="A collection of open-source tools and projects by Yusef Mohamadi.">
+  <meta property="og:url" content="https://yuseferi.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <title>Yusef Mohamadi — Software engineer</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f7f7f4; --surface:#fff; --ink:#1d1d25; --muted:#656570; --line:#dedee2; --accent:#6965db; --tint:#efeffc; --accent-text:#514cb5; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; border-radius:3px; }
+    .wrap { width:min(1120px, calc(100% - 96px)); margin:auto; }
+    .topbar { height:84px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; gap:11px; align-items:center; font-weight:700; font-size:15px; letter-spacing:-.02em; }
+    .mark { width:29px; height:29px; display:grid; place-items:center; background:var(--accent); color:white; border-radius:8px; font-size:12px; font-weight:800; }
+    .toplinks { display:flex; align-items:center; gap:28px; color:var(--muted); font-size:13px; font-weight:600; }
+    .toplinks a:hover, .text-link:hover, .repo:hover h3 { color:var(--accent); }
+    .hero { display:grid; grid-template-columns:1fr auto; align-items:end; gap:30px; padding:82px 0 74px; }
+    .eyebrow, .section-label { color:var(--accent-text); font-size:11px; text-transform:uppercase; letter-spacing:.14em; font-weight:750; }
+    .eyebrow { display:flex; align-items:center; gap:9px; }
+    .dot { width:7px; height:7px; background:var(--accent); border-radius:50%; }
+    h1 { margin:20px 0 13px; font-size:clamp(42px, 6vw, 70px); line-height:1.03; letter-spacing:-.065em; font-weight:750; }
+    .intro { margin:0; color:var(--muted); font-size:18px; letter-spacing:-.02em; }
+    .hero-note { color:var(--muted); font-size:12px; line-height:1.7; max-width:220px; padding-bottom:3px; }
+    .hero-note span { color:var(--ink); font-weight:650; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:19px; }
+    .section-head h2 { font-size:22px; letter-spacing:-.035em; margin:7px 0 0; }
+    .section-head > p { margin:0 0 2px; color:var(--muted); font-size:12px; }
+    .featured { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .feature { position:relative; min-height:245px; overflow:hidden; border:1px solid var(--line); border-radius:12px; padding:27px 29px; display:flex; flex-direction:column; align-items:flex-start; background:var(--surface); }
+    .feature.primary { background:var(--tint); border-color:transparent; }
+    .feature-top { width:100%; display:flex; align-items:center; justify-content:space-between; }
+    .feature-tag { font-size:10px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text); }
+    .feature-index { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .feature h3 { font-size:27px; letter-spacing:-.045em; margin:24px 0 9px; }
+    .feature p { color:var(--muted); font-size:14px; line-height:1.6; max-width:390px; margin:0 0 25px; }
+    .feature-links { margin-top:auto; display:flex; flex-wrap:wrap; gap:19px; font-size:12px; font-weight:700; }
+    .feature-links a { transition:color .2s; }
+    .feature-links a:hover { color:var(--accent); }
+    .arrow { display:inline-block; margin-left:4px; transition:transform .2s; }
+    a:hover .arrow { transform:translate(3px,-3px); }
+    .projects { padding:64px 0 70px; }
+    .repo-grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+    .repo { min-height:163px; padding:23px 22px 22px 0; border-bottom:1px solid var(--line); display:flex; flex-direction:column; }
+    .repo:not(:nth-child(3n+1)) { padding-left:24px; border-left:1px solid var(--line); }
+    .repo-title { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .repo h3 { margin:0; font-size:15px; letter-spacing:-.025em; transition:color .2s; }
+    .repo .arrow { color:var(--muted); font-size:14px; }
+    .repo p { color:var(--muted); font-size:12px; line-height:1.55; margin:10px 0 17px; }
+    .repo-meta { margin-top:auto; color:var(--muted); font-size:11px; display:flex; align-items:center; gap:12px; }
+    .language::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:6px; vertical-align:2px; }
+    footer { border-top:1px solid var(--line); padding:25px 0 32px; display:flex; justify-content:space-between; gap:20px; color:var(--muted); font-size:12px; }
+    footer a { color:var(--ink); font-weight:600; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#15151b; --surface:#1e1e26; --ink:#f1f0f6; --muted:#a3a2b0; --line:#34343f; --tint:#292741; --accent-text:#b7b4ff; } }
+    @media (max-width:700px) {
+      .wrap { width:calc(100% - 40px); }
+      .topbar { height:70px; }
+      .toplinks { gap:17px; }
+      .hero { display:block; padding:64px 0 58px; }
+      .hero-note { margin-top:26px; }
+      .featured { grid-template-columns:1fr; }
+      .feature { min-height:225px; }
+      .projects { padding:56px 0; }
+      .repo-grid { grid-template-columns:repeat(2,1fr); }
+      .repo:not(:nth-child(3n+1)) { padding-left:0; border-left:0; }
+      .repo:nth-child(even) { padding-left:18px; border-left:1px solid var(--line); }
+      .repo { padding-right:16px; }
+    }
+    @media (max-width:390px) { .brand { font-size:13px; } .toplinks { font-size:12px; gap:13px; } .section-head > p { display:none; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Yusef Mohamadi, home"><span class="mark" aria-hidden="true">Y.</span> Yusef Mohamadi</a>
+      <nav class="toplinks" aria-label="Contact links">
+        <a href="https://github.com/yuseferi">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="mailto:yuseferi@gmail.com">Email <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="intro-title">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Hello, I'm</div>
+          <h1 id="intro-title">Yusef Mohamadi<span style="color:var(--accent)">.</span></h1>
+          <p class="intro">Software engineer · open source</p>
+        </div>
+        <p class="hero-note"><span>Things I've made,</span><br>shared for anyone to use, explore, and build on.</p>
+      </section>
+
+      <section aria-labelledby="featured-title">
+        <div class="section-head"><div><div class="section-label">01 / Selected work</div><h2 id="featured-title">Featured projects</h2></div><p>A closer look at two recent projects</p></div>
+        <div class="featured">
+          <article class="feature primary">
+            <div class="feature-top"><span class="feature-tag">Creative tools</span><span class="feature-index">01 / 02</span></div>
+            <h3>drawvault</h3>
+            <p>A multi-session Excalidraw workspace with a Go WebAssembly engine and GitHub sync.</p>
+            <div class="feature-links"><a href="https://yuseferi.github.io/drawvault/">Open app <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/yuseferi/drawvault">View repository <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="feature-tag">Developer tools</span><span class="feature-index">02 / 02</span></div>
+            <h3>token-defrag</h3>
+            <p>Send fewer tokens in Claude Code and OpenCode.</p>
+            <div class="feature-links"><a href="https://github.com/yuseferi/token-defrag">View repository <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects" aria-labelledby="projects-title">
+        <div class="section-head"><div><div class="section-label">02 / More to explore</div><h2 id="projects-title">Other projects</h2></div><p>Open source, on GitHub</p></div>
+        <div class="repo-grid">
+          <a class="repo" href="https://github.com/yuseferi/opencode-litellm"><div class="repo-title"><h3>opencode-litellm</h3><span class="arrow" aria-hidden="true">↗</span></div><p>OpenCode plugin for LiteLLM proxy support with auto-detection and dynamic model discovery.</p><div class="repo-meta"><span class="language">TypeScript</span><span>★ 114</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/zax"><div class="repo-title"><h3>zax</h3><span class="arrow" aria-hidden="true">↗</span></div><p>Golang Zap logger with context.</p><div class="repo-meta"><span class="language">Go</span><span>★ 39</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/pausa"><div class="repo-title"><h3>pausa</h3><span class="arrow" aria-hidden="true">↗</span></div><p>A break reminder app for macOS built with Go and Wails.</p><div class="repo-meta"><span class="language">Go</span><span>★ 28</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/gocache"><div class="repo-title"><h3>gocache</h3><span class="arrow" aria-hidden="true">↗</span></div><p>An in-memory key:value store and cache library for Go.</p><div class="repo-meta"><span class="language">Go</span><span>★ 24</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/envyaml"><div class="repo-title"><h3>envyaml</h3><span class="arrow" aria-hidden="true">↗</span></div><p>A YAML configuration loader with environment variable placeholders.</p><div class="repo-meta"><span class="language">Go</span><span>★ 22</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/bigquery-mock"><div class="repo-title"><h3>bigquery-mock</h3><span class="arrow" aria-hidden="true">↗</span></div><p>Go BigQuery client mock.</p><div class="repo-meta"><span class="language">Go</span><span>★ 12</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/scheduler"><div class="repo-title"><h3>scheduler</h3><span class="arrow" aria-hidden="true">↗</span></div><p>Go-native distributed job scheduler with delayed tasks, retries, and lease-based recovery.</p><div class="repo-meta"><span class="language">Go</span><span>★ 7</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/claude-token-statusbar"><div class="repo-title"><h3>claude-token-statusbar</h3><span class="arrow" aria-hidden="true">↗</span></div><p>Reactive token and cost status line for the Claude Code TUI.</p><div class="repo-meta"><span class="language">JavaScript</span><span>★ 5</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/ping-connectivity"><div class="repo-title"><h3>ping-connectivity</h3><span class="arrow" aria-hidden="true">↗</span></div><p>A cross-platform network connectivity monitor built with Tauri and Rust.</p><div class="repo-meta"><span class="language">Rust</span><span>★ 5</span></div></a>
+          <a class="repo" href="https://github.com/yuseferi/gopatch"><div class="repo-title"><h3>gopatch</h3><span class="arrow" aria-hidden="true">↗</span></div><p>Golang REST patch operation.</p><div class="repo-meta"><span class="language">Go</span><span>★ 3</span></div></a>
+        </div>
+      </section>
+    </main>
+    <footer><span>© Yusef Mohamadi</span><a class="text-link" href="https://github.com/yuseferi?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></footer>
+  </div>
+</body>
+</html>
