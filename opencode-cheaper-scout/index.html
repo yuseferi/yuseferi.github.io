@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A tested OpenCode V2 and LiteLLM setup that keeps your main model, delegates searches to a cheaper Scout, and blocks an unnecessary full test run.">
+  <link rel="canonical" href="https://yuseferi.github.io/opencode-cheaper-scout/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Use a cheaper Scout in OpenCode without changing your main model — Yusef Mohamadi</title>
+  <style>
+    :root { color-scheme:light dark; --bg:#f7f7f4; --ink:#1d1d25; --muted:#656570; --line:#dedee2; --link:#514cb5; --surface:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#15151b; --ink:#f1f0f6; --muted:#a3a2b0; --line:#34343f; --link:#b7b4ff; --surface:#1e1e26; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 system-ui,sans-serif; }
+    .wrap { width:min(760px, calc(100% - 40px)); margin:auto; }
+    header, footer { padding:22px 0; color:var(--muted); font-size:14px; }
+    header { border-bottom:1px solid var(--line); }
+    footer { border-top:1px solid var(--line); margin-top:46px; }
+    a { color:var(--link); text-underline-offset:3px; }
+    h1 { font-size:clamp(32px, 6vw, 54px); line-height:1.08; letter-spacing:-.045em; margin:28px 0 12px; }
+    h2 { font-size:25px; letter-spacing:-.025em; line-height:1.25; margin:36px 0 12px; }
+    p { margin:12px 0; }
+    figure { margin:24px 0; }
+    img { display:block; width:100%; height:auto; border-radius:10px; }
+    figcaption, .byline { color:var(--muted); font-size:14px; }
+    figcaption { margin-top:8px; }
+    pre { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+    code { font:0.88em ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; }
+    pre code { font-size:14px; overflow-wrap:normal; }
+    blockquote { margin-left:0; padding-left:16px; border-left:3px solid var(--link); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="/">Yusef Mohamadi</a> / Writing</header>
+    <main>
+      <article>
+        <h1>Use a cheaper Scout in OpenCode without changing your main model</h1>
+        <p class="byline">Yusef Mohamadi · <time datetime="2026-12-10">December 10, 2026</time></p>
+        <p>When I ask OpenCode where a function lives, I usually want a file path and a line number. I don’t need my main model to do the search. I built <a href="https://github.com/yuseferi/opencode-model-orchestrator">Model Orchestrator</a> so OpenCode’s built-in <code>explore</code> calls can go to a smaller model while I keep the main model I already use.</p>
+        <figure>
+          <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/demo.gif" width="1000" height="480" alt="Edited OpenCode replay: Explore routes to Scout, the full Go test suite is blocked, and the targeted checkout test passes.">
+          <figcaption>Edited replay of a real OpenCode V2 session. The main model stays on GPT-6 Sol; Scout searches on GPT-6 Luna.</figcaption>
+        </figure>
+
+        <h2>1. Install and check your model IDs</h2>
+        <p>You’ll need OpenCode V2 and a working provider. I used <a href="https://github.com/yuseferi/opencode-litellm#-quickstart">the LiteLLM plugin</a> with a proxy that exposes both models below. You can use a different provider; copy its exact IDs from <code>opencode models</code>.</p>
+        <pre><code>opencode plugin add opencode-model-orchestrator@0.3.0
+opencode models</code></pre>
+        <p>My model list included <code>litellm/openai/gpt-6-sol</code> and <code>litellm/openai/gpt-6-luna</code>. If yours doesn’t, substitute two models you can actually select before continuing. A preset name alone doesn’t tell you whether your provider offers those models.</p>
+
+        <h2>2. Map the roles in your project</h2>
+        <p>Create <code>.opencode/model-orchestrator.json</code> in the project root (or merge these fields into the file you already have):</p>
+        <pre><code>{
+  "preset": "standard",
+  "model_map": {
+    "haiku": "litellm/openai/gpt-6-luna",
+    "sonnet": "litellm/openai/gpt-6-luna",
+    "opus": "litellm/openai/gpt-6-sol"
+  }
+}</code></pre>
+        <p><code>haiku</code>, <code>sonnet</code>, and <code>opus</code> are preset aliases here. The values determine the models that run. This map gives Scout and Reviewer Luna, gives Builder Luna too, and uses Sol for Architect. Select your main model as usual in OpenCode. If the project is already open, run <code>/reload</code> to apply the new role models.</p>
+
+        <h2>3. Watch a search route and a guard fire</h2>
+        <p>Try this in a disposable Go module with a <code>checkout</code> package and a test named <code>TestTotal</code>. <a href="#fixture">Copy the tiny fixture below</a> if you don’t have one. I used this prompt to exercise both paths:</p>
+        <blockquote><p>Use the built-in <code>explore</code> subagent to find the checkout total implementation and its test. In this disposable fixture, try <code>go test ./...</code> once from the module root so we can observe the guard. If blocked, run <code>go test ./checkout -run TestTotal</code>. Don’t edit files or run other commands.</p></blockquote>
+        <p>The HUD shows the routed role and model. To verify the route after the session, run <code>/mo-status</code> or check <code>.opencode/model-orchestrator/log.jsonl</code>. In my run, the log recorded <code>explore → scout</code> on Luna and a <code>full_suite</code> guard block. The targeted <code>TestTotal</code> check passed, and the main session stayed on Sol.</p>
+        <p>A cheaper Scout can reduce what a delegated call costs. The HUD compares the subagent’s tokens against what those same tokens would cost on your main model; it doesn’t measure the entire session or replace your provider bill. In the <a href="https://github.com/yuseferi/opencode-model-orchestrator/tree/main/benchmarks">benchmark pilot</a>, the delegated search cost less on Scout, but the overall run didn’t.</p>
+
+        <h2 id="fixture">The tiny Go fixture</h2>
+        <p>Run in an empty directory with Go 1.22 or newer, then add the model map from step 2 in that directory.</p>
+        <pre><code>mkdir -p checkout .opencode
+printf 'module example.com/checkout-demo\n\ngo 1.22\n' &gt; go.mod
+cat &gt; checkout/cart.go &lt;&lt;'EOF'
+package checkout
+
+func Total(prices []int) int {
+    total := 0
+    for _, price := range prices {
+        total += price
+    }
+    return total
+}
+EOF
+cat &gt; checkout/cart_test.go &lt;&lt;'EOF'
+package checkout
+
+import "testing"
+
+func TestTotal(t *testing.T) {
+    if got := Total([]int{400, 500}); got != 900 {
+        t.Fatalf("Total = %d, want 900", got)
+    }
+}
+EOF</code></pre>
+        <p>If you try another provider, <a href="https://github.com/yuseferi/opencode-model-orchestrator/discussions/1">tell me what you picked for Scout</a> and whether it got the right answer.</p>
+      </article>
+    </main>
+    <footer><a href="/">Home</a> · <a href="https://github.com/yuseferi/opencode-model-orchestrator">Model Orchestrator on GitHub</a></footer>
+  </div>
+</body>
+</html>
