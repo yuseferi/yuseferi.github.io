@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yuseferi.github.io/sitemap.xml
